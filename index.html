@@ -1,0 +1,62 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<section>
+    <head><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"></head>
+
+  <!-- Header section starts -->
+  <header class="header">
+    
+    <!-- Logo -->
+    <a href="{{ url_for('home') }}" class="logo">
+      <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="Logo" style="height: 50px;">
+      PageTurner
+    </a>
+
+    <!-- Header top row -->
+    <div class="header-1">
+      
+      <!-- Search Form -->
+      <form action="{{ url_for('search') }}" method="GET" class="search-form">
+        <input type="search" name="query" placeholder="Search here..." id="search-box">
+        <label for="search-box" class="fas fa-search"></label>
+      </form>
+
+      <!-- Icons -->
+      <div class="icons">
+        <button id="search-btn" class="fas fa-search" type="button"></button>
+        <a href="#"><i class="fas fa-heart"></i></a>
+        <a href="#"><i class="fas fa-shopping-cart"></i></a>
+        <button id="login-btn" class="fas fa-user" type="button"></button>
+      </div>
+    </div>
+
+   <!-- Navigation -->
+<nav class="header-2">
+  <a href="{{ url_for('home') }}">Home</a>
+  <a href="#featured">Featured</a>
+
+  <!-- Categories Dropdown -->
+  <div class="dropdown">
+    <button class="dropbtn" onclick="toggleDropdown(event)">
+      Categories <i class="fas fa-caret-down"></i>
+    </button>
+    <div class="dropdown-content" id="dropdown-menu">
+      <a href="#">Fiction</a>
+      <a href="#">Science</a>
+      <a href="#">Biography</a>
+      <a href="#">Children</a>
+      <a href="#">Technology</a>
+    </div>
+  </div>
+
+  <a href="#reviews">Reviews</a>
+  <a href="#arrivals">Arrivals</a>
+</nav>
+
+
+  </header>
+  <!-- Header section ends -->
+</section>
+
+{% endblock %}

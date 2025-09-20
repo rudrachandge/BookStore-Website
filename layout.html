@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PageTurner Book Store</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <ul class="flashes">
+        {% for category, message in messages %}
+          <li class="{{ category }}">{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  {% endwith %}
+
+  {% block content %}{% endblock %}
+
+  {% include 'modals/login_modal.html' %}
+  {% include 'modals/register_modal.html' %}
+
+  <<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    // Login/Register modal logic
+    const loginBtn = document.getElementById('login-btn');
+    const closeLogin = document.getElementById('close-login');
+    const openRegister = document.getElementById('open-register');
+    const closeRegister = document.getElementById('close-register');
+
+    if (loginBtn && closeLogin && openRegister && closeRegister) {
+      loginBtn.onclick = () => {
+        document.getElementById('login-modal').style.display = 'block';
+      };
+      closeLogin.onclick = () => {
+        document.getElementById('login-modal').style.display = 'none';
+      };
+      openRegister.onclick = () => {
+        document.getElementById('login-modal').style.display = 'none';
+        document.getElementById('register-modal').style.display = 'block';
+      };
+      closeRegister.onclick = () => {
+        document.getElementById('register-modal').style.display = 'none';
+      };
+    }
+
+    // Dropdown toggle logic
+    const dropdownBtn = document.querySelector('.dropbtn');
+    const dropdownContent = document.querySelector('.dropdown-content');
+
+    if (dropdownBtn && dropdownContent) {
+      dropdownBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        dropdownContent.classList.toggle('show');
+      });
+
+      document.addEventListener('click', function () {
+        dropdownContent.classList.remove('show');
+      });
+    }
+  });
+</script>
